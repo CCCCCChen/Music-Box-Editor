@@ -1,73 +1,58 @@
-# React + TypeScript + Vite
+# 30音八音盒曲谱编辑器 (30-Note Music Box Editor)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+这是一个用于将 MIDI 音乐文件转换为 **30音纸带八音盒** 曲谱的 Web 工具。它可以帮助你可视化八音盒纸带的打孔位置，并提供模拟试听功能，方便 DIY 自己的八音盒乐曲。
 
-Currently, two official plugins are available:
+## ✨ 主要功能
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+*   **MIDI 转换**: 上传 `.mid` 或 `.midi` 文件，自动转换为 30 音八音盒支持的音域 (C3 - E6)。
+*   **智能映射**:
+    *   自动将超出范围的音符映射到最近的可用音符。
+    *   **黑色圆点**: 表示完美匹配的音符。
+    *   **红色圆点**: 表示近似匹配的音符（原音符不在八音盒音阶上，已被移调）。
+*   **双重试听**:
+    *   **Play Original**: 播放原始 MIDI 文件的声音。
+    *   **Play Box**: 播放转换后的八音盒模拟音效（包含音色模拟和受限音域）。
+*   **曲谱导出**: 支持将生成的曲谱数据导出（目前支持 JSON 格式，可用于进一步处理）。
+*   **可视化编辑器**: 清晰展示纸带打孔位置，支持时间轴滚动。
 
-## React Compiler
+## 🛠️ 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **前端框架**: React + TypeScript + Vite
+*   **音频引擎**: Tone.js
+*   **MIDI 解析**: @tonejs/midi
+*   **UI 样式**: Tailwind CSS
+*   **图标库**: Lucide React
 
-## Expanding the ESLint configuration
+## 🚀 快速开始
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1. 安装依赖
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+确保你已经安装了 Node.js。在项目根目录下运行：
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. 启动开发服务器
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+启动后，在浏览器中访问 `http://localhost:5173` 即可使用。
+
+## 🎵 关于 30 音八音盒
+
+标准的 30 音八音盒通常采用半音阶排列，但并非包含所有半音。本工具使用的默认音阶映射如下（C3 到 E6）：
+
+`C3, D3, G3, A3, B3, C4, D4, E4, F4, F#4, G4, G#4, A4, A#4, B4, C5, C#5, D5, D#5, E5, F5, F#5, G5, G#5, A5, A#5, B5, C6, D6, E6`
+
+## 📝 待办事项 / 计划功能
+
+- [ ] 支持导出为可打印的 PDF 或图片格式。
+- [ ] 支持手动编辑/调整单个音符。
+- [ ] 优化移动端适配。
+
+## 📄 许可证
+
+MIT License
